@@ -1,0 +1,11 @@
+import { launch, shot } from './lib.mjs';
+const { app, page, dir, logs } = await launch();
+await page.setViewportSize?.({ width: 450, height: 760 });
+await page.waitForSelector('.tile', { timeout: 15000 });
+await page.waitForTimeout(800);
+console.log('tiles:', await page.locator('.tile').count(), '| topics:', await page.locator('.topic').allTextContents());
+console.log('tile names:', await page.locator('.tile-name').allTextContents());
+console.log('data dir files:', (await import('fs')).readdirSync(dir));
+await shot(page, '01_main');
+console.log('logs:', logs.filter(l => !l.startsWith('[info]')));
+await app.close();

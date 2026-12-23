@@ -1,0 +1,8 @@
+[package]
+name = "tl-core"
+version = "4.0.0"
+edition = "2021"
+
+[dependencies]
+serde_json = "1"
+serde = "1"

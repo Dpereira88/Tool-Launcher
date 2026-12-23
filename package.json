@@ -1,0 +1,50 @@
+{
+  "name": "tool-launcher",
+  "productName": "Tool Launcher",
+  "version": "4.0.0",
+  "description": "Tool Launcher \u2013 launcher for programs, folders, files and web pages",
+  "author": "Diogo",
+  "private": true,
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "vite build && electron .",
+    "dist": "vite build && electron-builder --win portable --x64",
+    "rust": "node scripts/build-rust.mjs"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "33.2.1",
+    "electron-builder": "^25.1.8",
+    "playwright-core": "^1.49.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^5.4.11"
+  },
+  "build": {
+    "appId": "com.bosch.toollauncher",
+    "productName": "ToolLauncher",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**",
+      "electron/**",
+      "build/icon.png",
+      "package.json"
+    ],
+    "compression": "normal",
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "build/icon.png",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "ToolLauncher.exe"
+    }
+  }
+}

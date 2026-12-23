@@ -1,0 +1,36 @@
+[workspace]
+members = ["core"]
+
+[package]
+name = "tool-launcher"
+version = "4.0.0"
+edition = "2021"
+description = "Tool Launcher – launcher for programs, folders, files and web pages"
+
+[dependencies]
+tl-core = { path = "core" }
+wry = "0.58"
+tao = "0.38"
+rfd = { version = "0.18", default-features = false }
+serde_json = "1"
+include_dir = "0.7"
+base64 = "0.22"
+png = "0.18"
+tray-icon = { version = "0.28", default-features = false }
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.56"
+windows = { version = "0.62", features = [
+  "Win32_Foundation",
+  "Win32_Graphics_Gdi",
+  "Win32_Storage_FileSystem",
+  "Win32_UI_Shell",
+  "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
